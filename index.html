@@ -1773,7 +1773,10 @@ async function vImport(files){const acc={};let bad=0;
 $('tab-vital').addEventListener('click',e=>{const id=e.target.id;
  if(id==='vsave')saveVital();
  else if(id==='vkgUse'){const k=$('vd').value||dayKey(),kg=P.vital[k]&&P.vital[k].kg;if(kg){P.set.kg=clamp(kg,35,160);save();toast(`Fahrergewicht: ${de(P.set.kg)} kg`);renderVital()}}
- else if(id==='vexp'){const blob=new Blob([JSON.stringify({app:'pixelrad',vital:P.vital,ziele:P.vtg},null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pixelrad-vital-'+dayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}});
+ else if(id==='vexp')vExport()});
+async function vExport(){const data=JSON.stringify({app:'pixelrad',vital:P.vital,ziele:P.vtg},null,1),filename='pixelrad-vital-'+dayKey()+'.json';
+ try{const use=window.claude&&window.claude.use;if(use){const dl=await use('downloads');if(dl){await dl.save({filename,data});toast('Vitalwerte gesichert');return}}}catch(e){toast('Sichern abgebrochen');return}
+ const blob=new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('tab-vital').addEventListener('change',e=>{const id=e.target.id;
  if(id==='vd'){vSel=e.target.value||null;renderVital()}
  else if(id==='vfile'&&e.target.files.length)vImport([...e.target.files]);
