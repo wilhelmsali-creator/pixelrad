@@ -100,6 +100,12 @@ nav.tabs button.on{color:var(--acc);text-shadow:0 0 8px rgba(255,42,109,.8);box-
 #prof{display:block;width:100%;height:clamp(14px,3cqw,48px);margin-top:.4cqw}
 #wbar{display:block;width:100%;height:clamp(12px,2.6cqw,40px);margin-top:.4cqw}
 .mbox{position:absolute;left:50%;transform:translateX(-50%);top:clamp(34px,7.4cqw,120px);width:clamp(200px,42cqw,620px);text-align:center;background:rgba(10,2,26,.86);border:2px solid var(--gold);padding:.8cqw 1.2cqw;pointer-events:none;font-family:var(--vt);line-height:1.05;box-shadow:0 0 12px rgba(249,248,113,.35)}
+.mbox.compact{width:auto;max-width:64cqw;padding:.25cqw 1.2cqw;background:rgba(10,2,26,.62);border-width:1px;box-shadow:none;pointer-events:auto;cursor:pointer}
+.mbox.compact .mt,.mbox.compact .mo{display:none}
+.mbox.compact .ms{font-size:clamp(14px,2.9cqw,46px);display:inline}
+.mbox.compact .mm{display:inline;margin-left:.8cqw;font-size:clamp(11px,1.9cqw,30px)}
+.mbox.compact .bar{height:3px;border:0;margin-top:.2cqw}
+.mbox.compact.mini .mm{display:none}
 .mbox .mt{font-family:var(--px);font-size:clamp(8px,1.5cqw,22px);color:var(--gold);line-height:1.4}
 .mbox .mo{font-size:clamp(12px,2.1cqw,34px);color:var(--ink);margin:.3cqw 0}
 .mbox .ms{font-size:clamp(18px,4.4cqw,72px);color:var(--sky);text-shadow:0 0 8px rgba(5,217,232,.7)}
@@ -111,13 +117,13 @@ nav.tabs button.on{color:var(--acc);text-shadow:0 0 8px rgba(255,42,109,.8);box-
 .pill.g{border-color:var(--gold);color:var(--gold)}
 .ctlbtn{position:absolute;border:2px solid var(--sky);background:rgba(13,2,33,.42);box-shadow:0 0 10px rgba(5,217,232,.5);font-family:var(--px);color:var(--sky);padding:0;min-height:0}
 .ctlbtn:active{background:rgba(5,217,232,.3)}
-#gDown,#gUp{top:42%;transform:translateY(-50%);width:max(40px,8.5cqw);height:max(60px,17cqw);font-size:max(16px,3.6cqw)}
+#gDown,#gUp{top:38%;transform:translateY(-50%);width:max(40px,8.5cqw);height:max(56px,15cqw);font-size:max(16px,3.6cqw)}
 #gDown{left:1.2cqw}#gUp{right:1.2cqw}
 #stL,#stR{bottom:clamp(46px,12cqw,200px);width:max(40px,8.5cqw);height:max(40px,8.5cqw);font-size:max(14px,3cqw);border-color:var(--gold);color:var(--gold)}
 #stL{left:1.2cqw}#stR{right:1.2cqw}
 #btnItem{left:calc(2.4cqw + max(40px,8.5cqw));bottom:clamp(46px,12cqw,200px);height:max(40px,8.5cqw);padding:0 1.4cqw;font-size:max(9px,1.6cqw);border-color:var(--acc);color:#fff;background:rgba(255,42,109,.35)}
-.fsbar{position:absolute;right:1.6cqw;top:clamp(64px,15cqw,240px);display:grid;gap:6px;justify-items:end}
-.fs{min-height:30px;padding:1px 8px;font-size:clamp(14px,2.3cqw,30px);background:rgba(13,2,33,.7);border:1px solid var(--sky);box-shadow:none;color:var(--ink)}
+.fsbar{position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(50px,12.5cqw,210px);display:flex;gap:6px}
+.fs{min-height:30px;padding:1px 8px;font-size:clamp(13px,2cqw,28px);background:rgba(13,2,33,.55);border:1px solid var(--sky);box-shadow:none;color:var(--ink)}
 .fsonly{display:none}
 .stage.fsmode{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;max-width:none;margin:0;border:0;z-index:300;box-shadow:none}
 .stage.fsmode .fsonly{display:block}
@@ -286,7 +292,8 @@ kbd{background:var(--pan2);padding:0 6px;border-bottom:2px solid #000;font-famil
   <div class="card dev"><h3>Smarter Trainer</h3><div class="small mute">Bluetooth FTMS (z. B. Wahoo KICKR CORE) mit Widerstandssteuerung, sonst Leistungsmesser.</div><div id="stT">Nicht verbunden</div><div class="lv" id="lvT">– W</div><button class="pri" id="cT">Trainer verbinden</button></div>
   <div class="card dev"><h3>Herzfrequenz</h3><div class="small mute">Pixel Watch: Schnelleinstellungen → Connected Fitness → Verbinden. Oder ein Bluetooth-Brustgurt.</div><div id="stH">Nicht verbunden</div><div class="lv" id="lvH">– bpm</div><button class="pri" id="cH">Pulsmesser verbinden</button></div>
   <div class="card dev"><h3>Trittfrequenz-Sensor</h3><div class="small mute">Nur nötig, wenn dein Trainer keine Trittfrequenz sendet.</div><div id="stC">Nicht verbunden</div><div class="lv" id="lvC">– rpm</div><button id="cC">Sensor verbinden</button></div>
-  <div class="card dev"><h3>Controller</h3><div class="small"><kbd>↑</kbd><kbd>↓</kbd> / <kbd>+</kbd><kbd>−</kbd> schalten, <kbd>←</kbd><kbd>→</kbd> lenken, <kbd>E</kbd> Item, <kbd>Leertaste</kbd> Start/Pause, <kbd>P</kbd> Geist.</div><div class="small">Gamepad: Schultertasten schalten, Steuerkreuz/Stick lenken, A = Start/Pause, B = Item. <span id="padSt" class="mute">Kein Gamepad erkannt.</span></div><div class="small mute">Zwift Click/Play/Ride: In BikeControl („eigene App“) auf Android die Tipp-Punkte auf die Bildschirmtasten − + ‹ › legen, am PC die Pfeiltasten zuweisen. Zwift Play hat Lenktasten – ideal für ‹ ›.</div></div>
+  <div class="card dev"><h3>Zwift Controller</h3><div class="small mute">Zwift Click, Play oder Ride direkt per Bluetooth koppeln (experimentell). Zwift Play besteht aus zwei Controllern: zweimal verbinden. Vorher Zwift und BikeControl schließen.</div><div id="stZ">Nicht verbunden</div><button class="pri" id="cZ">Zwift Controller verbinden</button><div class="small mute">Belegung: Schalttasten = Gang hoch/runter · linkes Steuerkreuz ← → = lenken · Powerup/A = Item · Z/On = Start/Pause.</div></div>
+  <div class="card dev"><h3>Weitere Steuerung</h3><div class="small"><kbd>↑</kbd><kbd>↓</kbd> / <kbd>+</kbd><kbd>−</kbd> schalten, <kbd>←</kbd><kbd>→</kbd> lenken, <kbd>E</kbd> Item, <kbd>Leertaste</kbd> Start/Pause, <kbd>P</kbd> Geist.</div><div class="small">Gamepad: Schultertasten schalten, Steuerkreuz/Stick lenken, A = Start/Pause, B = Item. <span id="padSt" class="mute">Kein Gamepad erkannt.</span></div><div class="small mute">Falls der Zwift Controller verbunden ist, aber keine Tasten erkannt werden (neuere Firmware mit Verschlüsselung): BikeControl nutzen und die Tipp-Punkte auf die Bildschirmtasten − + ‹ › legen.</div></div>
  </div>
  <div class="card" style="margin-top:12px"><h3>Schaltung &amp; Widerstand</h3><p class="small mute" style="margin:0">Beim freien Fahren sendet Pixelrad die Steigung an den Trainer. Jeder Gang über 12 erhöht den Widerstand um 0,5 % Steigung, jeder darunter senkt ihn. Die Trainer-Schwierigkeit stellst du im Profil ein. Bei Workouts gibt Pixelrad Zielwatt vor (ERG), dann wirkt die Schaltung nicht.</p></div>
 </section>
@@ -1007,6 +1014,39 @@ async function connectCSC(){if(!bleAvail())return;try{
  c.addEventListener('characteristicvaluechanged',e=>{const v=e.target.value;try{const f=v.getUint8(0);let o=1;if(f&1)o+=6;if(f&2)crank('csc',v.getUint16(o,true),v.getUint16(o+2,true))}catch(err){}});
  await c.startNotifications();$('stC').innerHTML=`<span class="ok">Verbunden: ${esc(d.name||'Sensor')}</span>`;toast('Trittfrequenz-Sensor verbunden');
 }catch(e){bleErr(e,'stC')}}
+
+/* ---------- Zwift Controller ---------- */
+const ZW_SVC='00000001-19ca-4651-86e5-fa29dcdd09d1',ZW_ASYNC='00000002-19ca-4651-86e5-fa29dcdd09d1',ZW_RX='00000003-19ca-4651-86e5-fa29dcdd09d1',ZW_TX='00000004-19ca-4651-86e5-fa29dcdd09d1';
+const zwDevs=[];
+function pbParse(u8,off){const f={};let i=off;try{while(i<u8.length){let key=0,sh=0,b;do{b=u8[i++];key+=(b&127)*Math.pow(2,sh);sh+=7}while(b&128&&i<u8.length);const fn=Math.floor(key/8),wt=key%8;
+ if(wt===0){let v=0,m=1;do{b=u8[i++];v+=(b&127)*m;m*=128}while(b&128&&i<u8.length);f[fn]=v}else if(wt===2){let len=0,s2=0;do{b=u8[i++];len+=(b&127)*Math.pow(2,s2);s2+=7}while(b&128&&i<u8.length);f[fn]=u8.slice(i,i+len);i+=len}else if(wt===5)i+=4;else if(wt===1)i+=8;else break}}catch(e){}return f}
+const popc=v=>{let c=0;v=v>>>0;while(v){c+=v&1;v>>>=1}return c};
+function zwPress(dev,key,pressed,fn){const was=!!dev.st[key];dev.st[key]=pressed;if(pressed&&!was){dev.ok=true;fn()}}
+function zwMsg(dev,dv){const u8=new Uint8Array(dv.buffer,dv.byteOffset,dv.byteLength);if(!u8.length)return;const t=u8[0];
+ if(t===0x37){const f=pbParse(u8,1);zwPress(dev,'p',f[1]===0,()=>shift(1));zwPress(dev,'m',f[2]===0,()=>shift(-1))}
+ else if(t===0x07){const f=pbParse(u8,1),P=n=>f[n]===0;
+  if(f[1]===0){zwPress(dev,'rs',P(7),()=>shift(1));zwPress(dev,'ry',P(2),()=>shift(1));zwPress(dev,'rb',P(5),()=>shift(-1));zwPress(dev,'ra',P(4),useItem);zwPress(dev,'rz',P(3),startPause)}
+  else{zwPress(dev,'ls',P(7),()=>shift(-1));zwPress(dev,'lu',P(2),()=>shift(1));zwPress(dev,'ld',P(5),()=>shift(-1));zwPress(dev,'ll',P(3),()=>steer(-1));zwPress(dev,'lr',P(4),()=>steer(1))}}
+ else if(t===0x23){const f=pbParse(u8,1),bm=f[1];if(typeof bm==='number'){if(dev.base==null)dev.base=popc(bm)>8?0xFFFFFFFF:0;const x=(bm^dev.base)>>>0,P=mask=>(x&mask)!==0;
+  zwPress(dev,'su',P(0x200)||P(0x2000),()=>shift(1));zwPress(dev,'sd',P(0x400)||P(0x4000),()=>shift(-1));zwPress(dev,'u',P(0x2),()=>shift(1));zwPress(dev,'d',P(0x8),()=>shift(-1));
+  zwPress(dev,'l',P(0x1),()=>steer(-1));zwPress(dev,'r',P(0x4),()=>steer(1));zwPress(dev,'pu',P(0x800)||P(0x10000),useItem);zwPress(dev,'z',P(0x100)||P(0x10),startPause)}}
+ else if(t===0x19){const f=pbParse(u8,1);if(typeof f[1]==='number'&&f[1]<=100)dev.bat=f[1]}
+ renderZw()}
+function renderZw(){const el=$('stZ');if(!el)return;el.innerHTML=zwDevs.length?zwDevs.map(z=>`<div>${z.gone?'<span class="warn">getrennt</span>':'<span class="ok">verbunden</span>'}: ${esc(z.name)}${z.bat!=null?` · Akku ${z.bat} %`:''} · ${z.ok?'Tasten erkannt':'drück eine Taste zum Testen'}</div>`).join(''):'Nicht verbunden'}
+async function connectZwift(){if(!bleAvail())return;try{
+ const d=await navigator.bluetooth.requestDevice({filters:[{namePrefix:'Zwift'},{manufacturerData:[{companyIdentifier:0x094A}]}],optionalServices:[ZW_SVC,0xfc82]});
+ $('stZ').textContent='Verbinde mit '+(d.name||'Controller')+' …';
+ const srv=await d.gatt.connect();let svc=null;for(const u of [ZW_SVC,0xfc82]){try{svc=await srv.getPrimaryService(u);break}catch(e){}}
+ if(!svc)throw new Error('Zwift-Dienst nicht gefunden');
+ const dev={d,name:d.name||'Zwift Controller',st:{},ok:false,bat:null,base:null};
+ const as=await svc.getCharacteristic(ZW_ASYNC);as.addEventListener('characteristicvaluechanged',e=>zwMsg(dev,e.target.value));await as.startNotifications();
+ try{const tx=await svc.getCharacteristic(ZW_TX);tx.addEventListener('characteristicvaluechanged',e=>zwMsg(dev,e.target.value));await tx.startNotifications()}catch(e){}
+ const rx=await svc.getCharacteristic(ZW_RX),hello=new TextEncoder().encode('RideOn');
+ try{await rx.writeValueWithResponse(hello)}catch(e){try{await rx.writeValueWithoutResponse(hello)}catch(e2){await rx.writeValue(hello)}}
+ d.addEventListener('gattserverdisconnected',()=>{dev.gone=true;renderZw();toast(dev.name+' getrennt')});
+ const old=zwDevs.findIndex(z=>z.d===d);if(old>=0)zwDevs.splice(old,1);zwDevs.push(dev);toast(`${dev.name} verbunden – drück eine Taste zum Testen`,true);renderZw();
+}catch(e){bleErr(e,'stZ')}}
+$('cZ').addEventListener('click',connectZwift);
 $('cT').addEventListener('click',connectTrainer);$('cH').addEventListener('click',connectHR);$('cC').addEventListener('click',connectCSC);
 if(!navigator.bluetooth)bleAvail();
 
@@ -1098,7 +1138,7 @@ function renderHUD(){
 }
 setInterval(renderHUD,250);
 function renderMode(){const box=$('mbox');const mo=modeById(R.mode),m=R.m,ftp=P.set.ftp;
- if(R.mode==='free'){box.hidden=true;return}box.hidden=false;
+ if(R.mode==='free'){box.hidden=true;return}box.hidden=false;box.classList.toggle('compact',!!(m&&!m.done&&R.on));
  $('mT').textContent=(R.daily?'TAGES-CHALLENGE · ':'')+mo.name.toUpperCase()+(R.mod?' · '+R.mod.name.toUpperCase():'');
  const tgt=R.daily?dailyTarget(R.route):null;$('mO').textContent=tgt!=null?'Ziel: '+targetText(R.mode,tgt):(m?'':mo.desc);$('mO').hidden=!!(m&&tgt==null);
  let s='',mm='',bar=0,warn=false;
@@ -1158,6 +1198,7 @@ $('btnStart').addEventListener('click',startPause);$('btnEnd').addEventListener(
 function setFs(on){const st=$('stage');st.classList.toggle('fsmode',on);$('btnFs').textContent=on?'Schließen':'Vollbild';document.body.style.overflow=on?'hidden':'';requestAnimationFrame(drawProfile)}
 async function toggleFs(){const st=$('stage');if(st.classList.contains('fsmode')){try{if(document.fullscreenElement)await document.exitFullscreen()}catch(e){}setFs(false);return}setFs(true);
  try{const req=st.requestFullscreen||st.webkitRequestFullscreen;if(!req)throw new Error('x');await req.call(st,{navigationUI:'hide'});try{await screen.orientation?.lock?.('landscape')}catch(e){}}catch(e){toast('Echtes Vollbild ist hier gesperrt – die Fahransicht füllt jetzt das Fenster.')}}
+$('mbox').addEventListener('click',()=>{if($('mbox').classList.contains('compact'))$('mbox').classList.toggle('mini')});
 $('btnFs').addEventListener('click',toggleFs);$('btnFs2').addEventListener('click',toggleFs);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&$('stage').classList.contains('fsmode'))setFs(false)});
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key;
