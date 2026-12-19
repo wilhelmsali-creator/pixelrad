@@ -967,8 +967,12 @@ const crankPrev={};
 function crank(key,rev,t){const pv=crankPrev[key];crankPrev[key]={rev,t,at:pv&&rev===pv.rev?pv.at:now()};if(!pv)return;const dr=(rev-pv.rev+65536)%65536,dt=((t-pv.t+65536)%65536)/1024;if(dr>0&&dt>0&&dr<20){live.cad=dr/dt*60;live.cT=now()}else if(dr===0&&now()-crankPrev[key].at>2500){live.cad=0;live.cT=now()}}
 function bleBanner(msg){const b=$('bleBanner');b.hidden=!msg;b.textContent=msg||''}
 function bleAvail(){if(!navigator.bluetooth){const ua=navigator.userAgent,wv=/; wv\)|FBAN|Instagram|Line\//.test(ua),sam=/SamsungBrowser/.test(ua),ff=/Firefox/.test(ua);
- const why=wv?'Du bist in einem eingebetteten App-Browser (z. B. aus der Claude-App heraus geöffnet).':sam?'Du nutzt Samsung Internet.':ff?'Du nutzt Firefox.':'Dieser Browser bietet kein Web Bluetooth.';
- bleBanner(why+' Bluetooth geht nur in der Chrome-App selbst: Chrome öffnen und diese Adresse eintippen oder einfügen: '+location.href+' – bis dahin läuft der Simulator.');
+ const ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),brave=!!navigator.brave;
+ const brands=((navigator.userAgentData&&navigator.userAgentData.brands)||[]).map(x=>x.brand+' '+x.version).join(', ');
+ let fp='';try{fp=document.featurePolicy?(document.featurePolicy.allowsFeature('bluetooth')?'ja':'nein'):'?'}catch(e){fp='?'}
+ const why=ios?'Auf iPhone und iPad bietet kein Browser Web Bluetooth (auch Chrome nicht). Dort hilft nur der Browser „Bluefy“ aus dem App Store.':brave?'Du nutzt Brave: Dort ist Web Bluetooth abgeschaltet. Aktivieren unter brave://flags/#brave-web-bluetooth-api.':wv?'Du bist in einem eingebetteten App-Browser (z. B. aus der Claude-App heraus geöffnet). Bluetooth geht nur in der Chrome-App selbst.':sam?'Du nutzt Samsung Internet – bitte die Chrome-App verwenden.':ff?'Du nutzt Firefox – bitte die Chrome-App verwenden.':'Dieser Browser meldet kein Web Bluetooth.';
+ bleBanner(why+' Adresse: '+location.origin+location.pathname+' – bis dahin läuft der Simulator.\n\nDiagnose: sicher='+(window.isSecureContext?'ja':'nein')+' · Richtlinie='+fp+' · Marken='+(brands||'–')+' · '+ua);
+ $('bleBanner').style.whiteSpace='pre-wrap';
  if(!document.getElementById('cpLink')){const bt=document.createElement('button');bt.id='cpLink';bt.textContent='Adresse kopieren';bt.style.marginTop='8px';bt.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);bt.textContent='Kopiert – jetzt in Chrome einfügen'}catch(e){bt.textContent=location.href}};$('bleBanner').append(document.createElement('br'),bt)}
  return false}return true}
 function bleErr(e,st){if(e&&e.name==='NotFoundError'){$(st).textContent='Suche abgebrochen';return}const m=String(e&&e.message||e);
