@@ -966,7 +966,11 @@ let cpChar=null,ctrlOk=false,wq=Promise.resolve(),lastGi=9999,lastErg=-1;
 const crankPrev={};
 function crank(key,rev,t){const pv=crankPrev[key];crankPrev[key]={rev,t,at:pv&&rev===pv.rev?pv.at:now()};if(!pv)return;const dr=(rev-pv.rev+65536)%65536,dt=((t-pv.t+65536)%65536)/1024;if(dr>0&&dt>0&&dr<20){live.cad=dr/dt*60;live.cT=now()}else if(dr===0&&now()-crankPrev[key].at>2500){live.cad=0;live.cT=now()}}
 function bleBanner(msg){const b=$('bleBanner');b.hidden=!msg;b.textContent=msg||''}
-function bleAvail(){if(!navigator.bluetooth){bleBanner('Web Bluetooth ist in diesem Browser oder in dieser eingebetteten Ansicht nicht verfügbar. Öffne Pixelrad in Chrome auf Android, Windows oder macOS (direkt als Seite, nicht in einer App-Vorschau). Bis dahin läuft der Simulator.');return false}return true}
+function bleAvail(){if(!navigator.bluetooth){const ua=navigator.userAgent,wv=/; wv\)|FBAN|Instagram|Line\//.test(ua),sam=/SamsungBrowser/.test(ua),ff=/Firefox/.test(ua);
+ const why=wv?'Du bist in einem eingebetteten App-Browser (z. B. aus der Claude-App heraus geöffnet).':sam?'Du nutzt Samsung Internet.':ff?'Du nutzt Firefox.':'Dieser Browser bietet kein Web Bluetooth.';
+ bleBanner(why+' Bluetooth geht nur in der Chrome-App selbst: Chrome öffnen und diese Adresse eintippen oder einfügen: '+location.href+' – bis dahin läuft der Simulator.');
+ if(!document.getElementById('cpLink')){const bt=document.createElement('button');bt.id='cpLink';bt.textContent='Adresse kopieren';bt.style.marginTop='8px';bt.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);bt.textContent='Kopiert – jetzt in Chrome einfügen'}catch(e){bt.textContent=location.href}};$('bleBanner').append(document.createElement('br'),bt)}
+ return false}return true}
 function bleErr(e,st){if(e&&e.name==='NotFoundError'){$(st).textContent='Suche abgebrochen';return}const m=String(e&&e.message||e);
  if(e&&(e.name==='SecurityError'||/permission|policy|allowed/i.test(m)))bleBanner('Bluetooth wurde von der umgebenden Ansicht blockiert (Berechtigungsrichtlinie). Öffne Pixelrad als eigene Seite in Chrome, dann klappt die Kopplung. Bis dahin läuft der Simulator.');
  $(st).textContent='Fehler: '+m}
