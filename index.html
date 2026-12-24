@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-<title>Pixelrad</title>
-<meta name="claude:search" content="Pixelrad ist eine Indoor-Cycling-App im modernen, hellen Comic-Stil, ähnlich wie Zwift ohne 3D-Welt. Nach einem Startbildschirm geht es ins Hauptmenü, dann wählt man Spielmodus und Welt und fährt schräg von hinten durch neun Welten mit Steigungsfarben, Schalten, Lenken, Medaillen, Tagesherausforderungen, Quests und Erfolgen. Ein Vital-Bereich verbindet Gesundheitsdaten wie Schritte, Schlaf, Ruhepuls und HRV mit Buffs, Zielen, Erfolgen und Items.">
+<title>Indoor Cycling</title>
+<meta name="claude:search" content="Indoor Cycling ist eine Indoor-Cycling-App im modernen, hellen Comic-Stil, ähnlich wie Zwift ohne 3D-Welt. Nach einem Startbildschirm geht es ins Hauptmenü, dann wählt man Spielmodus und Welt und fährt schräg von hinten durch neun Welten mit Steigungsfarben, Schalten, Lenken, Medaillen, Tagesherausforderungen, Quests und Erfolgen. Ein Vital-Bereich verbindet Gesundheitsdaten wie Schritte, Schlaf, Ruhepuls und HRV mit Buffs, Zielen, Erfolgen und Items.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#e9ecf1">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Indoor Cycling"><meta name="application-name" content="Indoor Cycling">
 <style>
 :root{color-scheme:light;--bg:#e9ecf1;--pan:#ffffff;--pan2:#f3f5f8;--line:#d7dce4;--ink:#1f232b;--mute:#6b7280;--acc:#13b6d3;--sky:#0e98b1;--gold:#d18f00;--ok:#18a865;--bad:#e5484d;--vit:#d94b8a;--dark:#272b35;--dark2:#353a46;--sans:"Inter","Roboto","Segoe UI",system-ui,-apple-system,Arial,sans-serif;--px:var(--sans);--vt:var(--sans);--t1:#7b8494;--t2:#0e98b1;--t3:#7c5cd6;--t4:#d18f00;--t5:#e0508f;--r:14px;--sh:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.07)}
 *{box-sizing:border-box;min-width:0}
@@ -193,7 +193,7 @@ details.card{margin-top:12px}
 <div id="title" class="tscreen" role="dialog" aria-label="Startbildschirm" hidden>
  <canvas id="tcv" width="640" height="360" aria-hidden="true"></canvas>
  <div class="tin">
-  <div class="ttop"><h1 class="tlogo"><span>Pixel</span><span>rad</span></h1><div class="tsub">Indoor Cycling</div></div>
+  <div class="ttop"><h1 class="tlogo"><span>Indoor</span><span>Cycling</span></h1><div class="tsub">Training · Welten · Duelle</div></div>
   <div class="tbot"><button class="tstart" id="tStart">Starten</button></div>
  </div>
 </div>
@@ -327,6 +327,7 @@ nav.tabs button.on{color:var(--acc);text-shadow:none;box-shadow:inset 0 -3px 0 v
    <div class="wcar"><button class="wnav" id="wPrevB" aria-label="Vorherige Welt">◀</button><div class="wview"><canvas id="wCv" width="640" height="360" aria-label="Landschaftsbild der Welt"></canvas><div class="wcap" id="wCap"></div><div class="wdots" id="wDots"></div></div><button class="wnav" id="wNextB" aria-label="Nächste Welt">▶</button></div>
    <div class="winfo" id="wInfo"></div>
    <canvas class="wprof" id="wProf" aria-label="Höhenprofil"></canvas>
+   <div class="wrec" id="wRec"></div>
    <div class="fopts">
     <label id="woWrap"><span>Workout</span><select id="wsel"></select></label>
     <label class="chk"><input type="checkbox" id="pacerOn"> Geist</label>
@@ -359,6 +360,17 @@ nav.tabs button.on{color:var(--acc);text-shadow:none;box-shadow:inset 0 -3px 0 v
    <div class="cdown" id="cdown" hidden></div>
    <div class="sgo" id="sgo" hidden><div class="sgoin"><div class="sgot" id="sgoT"></div><div class="sgom" id="sgoM"></div><button class="sgob" id="sgoB">▶ LOS!</button><div class="sgoh small" id="sgoH"></div></div></div>
    <div class="fsbar"><button id="btnFs" class="fs nofs">Vollbild</button><button id="fsMenu" class="fs fsonly fsico" aria-label="Menü" aria-expanded="false">☰</button><div class="fspanel" id="fsPanel" hidden><button id="fsStart" class="fs">Start</button><button id="fsEnd" class="fs">Beenden</button><button id="fsClose" class="fs">Vollbild schließen</button></div></div>
+  </div>
+  <div class="pcock" id="pcock" aria-label="Fahrdaten">
+   <div class="pk pkw"><span>Leistung</span><b id="pkW">0</b><small>W · <i id="pkWkg">0,0</i> W/kg</small><em id="pkZ"></em></div>
+   <div class="pk"><span>Puls</span><b id="pkHR">–</b><small>bpm</small></div>
+   <div class="pk"><span>Trittfrequenz</span><b id="pkCad">0</b><small>rpm</small></div>
+   <div class="pk"><span>Tempo</span><b id="pkSpd">0</b><small>km/h</small></div>
+   <div class="pk"><span>Steigung</span><b id="pkGr">0</b></div>
+   <div class="pk"><span>Zeit</span><b id="pkTime">0:00</b></div>
+   <div class="pk"><span>Distanz</span><b id="pkDist">0</b><small>km</small></div>
+   <div class="pk"><span>Höhenmeter</span><b id="pkHm">0</b><small>Hm</small></div>
+   <div class="pkctl"><button id="pkDn" aria-label="Runterschalten">−</button><span id="pkGear">Gang 6/24</span><button id="pkUp" aria-label="Hochschalten">+</button><button id="pkL" aria-label="Nach links lenken">‹</button><button id="pkR" aria-label="Nach rechts lenken">›</button><button id="pkGo" class="pri" aria-label="Start oder Pause">⏯</button><button id="pkMenu" aria-label="Menü">☰</button></div>
   </div>
   <div class="legend"><span><i style="background:#3f7bff"></i>Abfahrt steil</span><span><i style="background:#6cc6ff"></i>Abfahrt</span><span><i style="background:#7bd88f"></i>flach</span><span><i style="background:#ffd166"></i>2–5 %</span><span><i style="background:#ff9f43"></i>5–8 %</span><span><i style="background:#ff4d4d"></i>über 8 %</span><span>Straßenrand = Steigung</span></div>
   <div class="card">
@@ -411,10 +423,12 @@ nav.tabs button.on{color:var(--acc);text-shadow:none;box-shadow:inset 0 -3px 0 v
  </div>
 </section>
 <section id="tab-quests" class="tab" hidden>
- <div class="subtabs" data-st="quests"><button data-sub="heute" class="on">Heute</button><button data-sub="woche">Woche</button><button data-sub="level">Level</button><button data-sub="erfolge">Erfolge <span class="mute" id="achCount"></span></button></div>
+ <div class="subtabs" data-st="quests"><button data-sub="heute" class="on">Quests</button><button data-sub="level">Level</button><button data-sub="erfolge">Erfolge <span class="mute" id="achCount"></span></button></div>
  <div class="subp lvlp" data-sub="level" hidden><div id="lvlView" class="scrollin"></div></div>
- <div class="subp glistp" data-sub="heute"><div class="qrow day" id="dayCard"></div><div id="qDaily"></div><p class="small mute qnote">Neue Tagesziele ab Mitternacht. Eine eingelöste Quest pro Tag hält deine Serie am Leben.</p></div>
- <div class="subp glistp" data-sub="woche" hidden><div id="qWeekly"></div><div class="qrow streakr"><div class="qm"><b>Serie</b><div class="small mute" id="qStreakTxt"></div></div><div class="streak" id="qStreak"></div></div></div>
+ <div class="subp qcols" data-sub="heute">
+  <div class="qcol glistp"><h3>Heute</h3><div class="qrow day" id="dayCard"></div><div id="qDaily"></div><p class="small mute qnote">Neue Tagesziele ab Mitternacht. Eine eingelöste Quest pro Tag hält deine Serie am Leben.</p></div>
+  <div class="qcol glistp"><h3>Diese Woche</h3><div id="qWeekly"></div><div class="qrow streakr"><div class="qm"><b>Serie</b><div class="small mute" id="qStreakTxt"></div></div><div class="streak" id="qStreak"></div></div></div>
+ </div>
  <div class="subp qerf" data-sub="erfolge" hidden>
   <div class="qbar"><label class="small mute">Anzeigen <select id="achFilter"></select></label><span class="small mute">Jeder Erfolg schaltet Ausrüstung frei: <span class="tier t1">Standard</span> <span class="tier t2">Selten</span> <span class="tier t3">Episch</span> <span class="tier t4">Legendär</span> <span class="tier t5">Mythisch</span></span></div>
   <div class="ach scrollin" id="achList"></div>
@@ -474,7 +488,7 @@ kbd{background:var(--pan2);padding:0 6px;border-bottom:2px solid #d7dce4;font-fa
  <div class="dhelp">
   <details class="card"><summary>Zwift Controller · Hinweise</summary><p class="small mute">Zwift Click, Play oder Ride direkt per Bluetooth koppeln (experimentell). Zwift Play besteht aus zwei Controllern: zweimal verbinden. Vorher Zwift und BikeControl schließen. Standard: Schalttasten = Gang hoch/runter · Steuerkreuz ← → = lenken · A/Powerup = Item · Z = Start/Pause. Eigene Belegung: Profil → Controller. Außerhalb der Fahrt bedienst du mit dem Steuerkreuz die App. Falls keine Tasten erkannt werden (neuere Firmware mit Verschlüsselung): BikeControl nutzen und die Tipp-Punkte auf die Bildschirmtasten − + ‹ › legen.</p></details>
   <details class="card"><summary>Tastatur und Gamepad</summary><div class="small"><kbd>↑</kbd><kbd>↓</kbd> / <kbd>+</kbd><kbd>−</kbd> schalten, <kbd>←</kbd><kbd>→</kbd> lenken, <kbd>E</kbd> Item, <kbd>Leertaste</kbd> Start/Pause, <kbd>P</kbd> Geist.</div><div class="small">Gamepad: Schultertasten schalten, Steuerkreuz/Stick lenken, A = Start/Pause, B = Item. <span id="padSt" class="mute">Kein Gamepad erkannt.</span></div></details>
-  <details class="card"><summary>Schaltung und Widerstand</summary><p class="small mute">Beim freien Fahren sendet Pixelrad die Steigung an den Trainer. Jeder Gang über 12 erhöht den Widerstand um 0,5 % Steigung, jeder darunter senkt ihn. Die Trainer-Schwierigkeit stellst du im Profil ein. Bei Workouts gibt Pixelrad Zielwatt vor (ERG), dann wirkt die Schaltung nicht.</p></details>
+  <details class="card"><summary>Schaltung und Widerstand</summary><p class="small mute">Beim freien Fahren sendet die App die Steigung an den Trainer. Jeder Gang über 12 erhöht den Widerstand um 0,5 % Steigung, jeder darunter senkt ihn. Die Trainer-Schwierigkeit stellst du im Profil ein. Bei Workouts gibt die App Zielwatt vor (ERG), dann wirkt die Schaltung nicht.</p></details>
  </div>
 </section>
 
@@ -509,11 +523,13 @@ th{color:var(--mute);font-weight:400}
     <label>Trainer-Schwierigkeit (%)<input id="setDiff" type="number" min="0" max="100" step="5" inputmode="numeric"></label>
     <label>Geist-Schrittmacher (W/kg)<input id="setPacer" type="number" min="1" max="6" step="0.1" inputmode="decimal"></label>
     <label>Bildrate<select id="setFps"><option value="60">60 fps (flüssig)</option><option value="30">30 fps (spart Akku)</option></select></label>
+    <label>Fahrer-Grafik<select id="setGfx"><option value="auto">Automatisch</option><option value="3d">3D-Figur</option><option value="2d">2D (spart Leistung)</option></select></label>
     <label class="chk"><input type="checkbox" id="setFsAuto"> Vollbild beim Start</label>
     <label class="chk"><input type="checkbox" id="setSound"> Töne</label>
     <label class="chk"><input type="checkbox" id="setFollow"> Simulator folgt Zielwatt</label>
     <label class="chk"><input type="checkbox" id="setAuto"> Auto-Pause bei 0 W</label>
    </div>
+   <p class="small mute" id="gfxTxt" style="margin:10px 0 0"></p>
    <p class="small mute" id="syncTxt" style="margin:12px 0 0">Fortschritt wird in diesem Browser gespeichert.</p>
    <button id="btnReset" style="margin-top:10px">Fortschritt zurücksetzen</button>
   </div>
@@ -1115,11 +1131,12 @@ var totXP;totXP=()=>P.xp+(typeof vitalXP==='function'?vitalXP():0),levelInfo=xp=
 
 function ensureQuests(){
  const dk=dayKey();if(P.daily&&P.daily.items&&P.daily.items.some(q=>!QT[q.k]))P.daily=null;
- if(!P.daily||P.daily.date!==dk){const r=rng(strHash('d'+dk)),keys=Object.keys(QT).filter(k=>!QT[k].wk),pick=[];while(pick.length<3){const k=keys[Math.floor(r()*keys.length)];if(!pick.includes(k))pick.push(k)}
-  P.daily={date:dk,items:pick.map(k=>{const q=QT[k],n=q.o[Math.floor(r()*q.o.length)];return{k,n,p:0,cl:false,xp:Math.round(q.xp(n))}})}}
  const wk=weekKey();
  if(!P.weekly||P.weekly.week!==wk||P.weekly.items.length<4){const r=rng(strHash('w'+wk)),old=P.weekly&&P.weekly.week===wk?P.weekly.items:[],items=old.slice(0,4),pool=WEEKQ.slice();while(items.length<4&&pool.length){const [k,o,xf]=pool.splice(Math.floor(r()*pool.length),1)[0];if(items.some(q=>q.k===k))continue;const n=o[Math.floor(r()*o.length)];items.push({k,n,p:0,cl:false,xp:Math.round(xf(n))})}P.weekly={week:wk,items,rd:P.weekly&&P.weekly.week===wk?P.weekly.rd:''}}
+ if(!P.daily||P.daily.date!==dk){const r=rng(strHash('d'+dk)),wkk=(P.weekly&&P.weekly.items||[]).map(q=>q.k),keys0=Object.keys(QT).filter(k=>!QT[k].wk),keys=keys0.filter(k=>!wkk.includes(k)).length>=4?keys0.filter(k=>!wkk.includes(k)):keys0,pick=[];while(pick.length<3){const k=keys[Math.floor(r()*keys.length)];if(!pick.includes(k))pick.push(k)}
+  P.daily={date:dk,items:pick.map(k=>{const q=QT[k],n=q.o[Math.floor(r()*q.o.length)];return{k,n,p:0,cl:false,xp:Math.round(q.xp(n))}})}}
 }
+
 function questAdd(k,v){ensureQuests();for(const q of [...P.daily.items,...P.weekly.items]){if(q.k!==k||q.cl)continue;const was=q.p>=q.n;if(QT[k].max)q.p=Math.max(q.p,v);else q.p+=v;if(!was&&q.p>=q.n){toast(`Quest erfüllt: ${QT[k].t(q.n)}`);beep(880,.12);beep(1320,.12,.14)}}}
 
 /* ---------- UI Grundlagen ---------- */
@@ -2118,7 +2135,7 @@ function bleAvail(){if(!navigator.bluetooth){const ua=navigator.userAgent,wv=/; 
   $('cpLink').onclick=async()=>{const bt=$('cpLink');try{await navigator.clipboard.writeText(location.href);bt.textContent='Kopiert – jetzt in Chrome einfügen'}catch(e){bt.textContent=location.href}}}
  return false}return true}
 function bleErr(e,st){if(e&&e.name==='NotFoundError'){$(st).textContent='Suche abgebrochen';return}const m=String(e&&e.message||e);
- if(e&&(e.name==='SecurityError'||/permission|policy|allowed/i.test(m)))bleBanner('Bluetooth wurde von der umgebenden Ansicht blockiert (Berechtigungsrichtlinie). Öffne Pixelrad als eigene Seite in Chrome, dann klappt die Kopplung. Bis dahin läuft der Simulator.');
+ if(e&&(e.name==='SecurityError'||/permission|policy|allowed/i.test(m)))bleBanner('Bluetooth wurde von der umgebenden Ansicht blockiert (Berechtigungsrichtlinie). Öffne Indoor Cycling als eigene Seite in Chrome, dann klappt die Kopplung. Bis dahin läuft der Simulator.');
  $(st).textContent='Fehler: '+m}
 const cpWrite=arr=>{if(!cpChar)return Promise.resolve();const buf=new Uint8Array(arr);wq=wq.then(()=>cpChar.writeValueWithResponse?cpChar.writeValueWithResponse(buf):cpChar.writeValue(buf)).catch(()=>{});return wq};
 function parseIBD(dv){try{const f=dv.getUint16(0,true);let o=2;if(!(f&1))o+=2;if(f&2)o+=2;if(f&4){live.cad=dv.getUint16(o,true)/2;live.cT=now();o+=2}if(f&8)o+=2;if(f&16)o+=3;if(f&32)o+=2;if(f&64){live.p=dv.getInt16(o,true);live.pT=now();o+=2}if(f&128)o+=2;if(f&256)o+=5;if(f&512){const h=dv.getUint8(o);if(h>0&&!live.hrDev){live.hr=h;live.hT=now()}o+=1}}catch(e){}}
@@ -2275,7 +2292,12 @@ function frame(ts0){requestAnimationFrame(frame);
  drawFx(cx,scn,ts);
  if(ts-(R.hudT||0)>0.1){R.hudT=ts;liveHUD()}
 }
-function liveHUD(){const ftp=P.set.ftp,p=R.p3!=null?R.p3:M.p,pw=Math.round(p),w=$('vW');if(w.textContent!==String(pw)){w.textContent=pw;w.style.color=p>5?ZONES[zoneOf(p,ftp)][1]:''}$('vWkg').textContent=de(p/P.set.kg);$('vSpd').textContent=de(R.v*3.6);if(M.cad!=null)$('vCad').textContent=Math.round(R.on&&!R.paused&&R.cadS!=null?R.cadS:M.cad)}
+function pcockUpd(){if(!matchMedia('(orientation:portrait)').matches)return;const t=performance.now();if(t-(pcockUpd.t||0)<140)return;pcockUpd.t=t;
+ const cp=(a,b,col)=>{const x=$(a),y=$(b);if(!x||!y)return;if(y.textContent!==x.textContent)y.textContent=x.textContent;if(col&&y.style.color!==x.style.color)y.style.color=x.style.color};
+ cp('vW','pkW',1);cp('vWkg','pkWkg');cp('vHR','pkHR',1);cp('vCad','pkCad',1);cp('vSpd','pkSpd');cp('vGr','pkGr',1);cp('vTime','pkTime');cp('vDist','pkDist');cp('vHm','pkHm');{const gt=$('gearTag').textContent.replace(/^Gang /,'').replace('ERG-Modus','ERG').replace('FIXIE · Gang 12','Fixie'),pg=$('pkGear');if(pg.textContent!==gt)pg.textContent=gt}
+ const z=$('pkZ');if(z){const c=$('vW').style.color||'transparent';if(z.style.background!==c)z.style.background=c}
+ const go=$('pkGo');if(go){const lbl=R.on&&!R.paused?'❚❚':'▶';if(go.textContent!==lbl)go.textContent=lbl}}
+function liveHUD(){const ftp=P.set.ftp,p=R.p3!=null?R.p3:M.p,pw=Math.round(p),w=$('vW');if(w.textContent!==String(pw)){w.textContent=pw;w.style.color=p>5?ZONES[zoneOf(p,ftp)][1]:''}$('vWkg').textContent=de(p/P.set.kg);$('vSpd').textContent=de(R.v*3.6);if(M.cad!=null)$('vCad').textContent=Math.round(R.on&&!R.paused&&R.cadS!=null?R.cadS:M.cad);pcockUpd()}
 function fxPop(txt,col,big){R.fx.pops.push({txt,col,big,t0:nowS,x:(Math.random()-.5)*30})}
 function fxHit(txt,hole){const F=R.fx;F.shakeT=nowS+0.5;F.bumpT=nowS+0.6;F.flashT=nowS+0.45;F.flashC=hole?'255,42,77':'60,40,20';F.pops.push({txt,col:hole?'#ff2a6d':'#ffb347',big:2,t0:nowS,x:0});F.deb=[];for(let i=0;i<14;i++)F.deb.push({vx:(Math.random()-.5)*160,vy:-60-Math.random()*120,c:i%3?'#0a0812':hole?'#6a6070':'#2a1a10',s:2+Math.random()*3})}
 function drawFx(c,scn,ts){const F=R.fx;if(!scn)return;const rx=scn.rx,ry=scn.ry,B=R.buff,cl=R.clock,on=k=>B[k]>cl;
@@ -2446,6 +2468,8 @@ function renderPickers(){const rec=typeof formRec==='function'?formRec():null,dr
  $('wCap').innerHTML=`<b>${esc(r.name.replace('Tagesherausforderung: ',''))}</b><span>${esc(THEMES[r.theme].label)} · ${de(r.len/1000)} km · ${Math.round(r.gain)} Hm · max. ${de(r.maxG)} % <span class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span></span>`;
  const fh=(P.ftpHist||[]).slice(-1)[0],st2=PDAILY?`<span style="color:var(--gold)">Ziel: ${esc(targetText(dr.plan.mode,dailyTarget(dr)))}</span>`:mode==='ftp'?`<span>FTP jetzt <b class="v">${P.set.ftp} W</b>${fh?` · letzter Test ${esc(fh.d.split('-').reverse().slice(0,2).join('.'))}.`:' · noch kein Test'} · Dauer ca. ${Math.round(3+Math.max(8,(1.35*P.set.ftp-Math.max(80,0.5*P.set.ftp))/Math.max(10,0.06*P.set.ftp)))} min</span>`:mode!=='free'?`<span class="medals">${medalHtml(md)} <b class="v">${md?MEDN[md]:'Keine Medaille'}</b> · ${esc(bestTxt(mode,r.id))}</span>`:`<span>${P.stats.routes.includes(r.id)?'Runde schon gefahren':'Noch nicht gefahren'}</span>`;
  $('wInfo').innerHTML=`<div class="wmode">${esc(mdesc)}</div><div class="wl2">${st2}</div>`;
+ {const rides=(P.hist||[]).filter(h=>h.r===r.name),km=rides.reduce((a,h)=>a+(h.km||0),0),ms=MODES.filter(m=>!m.tab&&m.id!=='free'&&m.id!=='ftp');
+  $('wRec').innerHTML=PDAILY?`<div class="wrh"><b>Tagesherausforderung</b><span class="small mute">${ddn?'Heute erledigt ✓':'Noch offen'}</span></div><div class="wrg"><div class="wrm"><span class="wri">★</span><span><b>200 XP</b><small>Belohnung für heute</small></span></div><div class="wrm"><span class="wri">🔥</span><span><b>Serie ${P.streak.count} Tage</b><small>Zählt als Quest des Tages</small></span></div><div class="wrm"><span class="wri">↻</span><span><b>Neue Strecke</b><small>jeden Tag um Mitternacht</small></span></div><div class="wrm"><span class="wri">◎</span><span><b>${esc(modeById(dr.plan.mode).name)}</b><small>${esc(MODS[dr.plan.mod].name)}</small></span></div></div>`:`<div class="wrh"><b>Deine Bilanz auf ${esc(r.name)}</b><span class="small mute">${rides.length?`${rides.length} Fahrt${rides.length>1?'en':''} · ${de(km,1)} km`:'Noch nicht gefahren'}</span></div><div class="wrg">${ms.map(m=>{const md=medalOf(m.id,r.id);return`<button class="wrm ${m.id===mode?'on':''}" data-mode="${m.id}" ${R.on?'disabled':''}>${medalHtml(md)}<span><b>${esc(m.name)}</b><small>${esc(bestTxt(m.id,r.id))}</small></span></button>`}).join('')}</div>`}
  {const s2=sizeCv($('wProf'));if(s2)profileInto(s2.g,s2.w,s2.h,r,null)}
  $('woWrap').hidden=PDAILY||mode!=='free';$('pacerOn').closest('label').hidden=mode==='ftp';$('wGo').disabled=R.on;{const tr=trainerOn();$('countRide').disabled=!tr||R.on;if(!tr)$('countRide').checked=false;else if(!R.on&&!$('countRide').dataset.user)$('countRide').checked=true;$('countLbl').textContent='Werten';$('countWrap').title=tr?'Fahrt zählt für XP, Quests und Statistik':'Werten geht nur mit verbundenem Rollentrainer'}
  const r0=routeById(P.route),mo2=modeById(P.route==='daily'?dr.plan.mode:P.mode),M2=P.route==='daily'?MODS[r0.plan.mod]:null;
@@ -2453,6 +2477,7 @@ function renderPickers(){const rec=typeof formRec==='function'?formRec():null,dr
 $('countRide').addEventListener('change',()=>{$('countRide').dataset.user='1'});
 $('btnFtpTest').addEventListener('click',()=>{if(R.on)return;P.mode='ftp';if(P.route==='daily')P.route=P.lastWorld||ROUTES[0].id;save();FSTEP='';PDAILY=false;location.hash='fahren';showTab('fahren')});
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||R.on)return;if(b.dataset.mode==='daily')PDAILY=true;else{PDAILY=false;P.mode=b.dataset.mode;save()}renderPickers()});
+$('wRec').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b||R.on)return;PDAILY=false;P.mode=b.dataset.mode;save();renderPickers()});
 function wStep(d){if(PDAILY||R.on)return;PSEL=(PSEL+d+ROUTES.length)%ROUTES.length;renderPickers()}
 $('wPrevB').addEventListener('click',()=>wStep(-1));$('wNextB').addEventListener('click',()=>wStep(1));
 {let sx=null;$('wCv').addEventListener('pointerdown',e=>{sx=e.clientX});$('wCv').addEventListener('pointerup',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>30)wStep(e.clientX<sx?1:-1);sx=null})}
@@ -2464,7 +2489,7 @@ new ResizeObserver(()=>{if(!$('fsPick').hidden&&curTabName()==='fahren'){const s
 function shift(d){if(R.mod&&R.mod.fixie){if(R.on)toast('Fixie: Schalten nicht möglich');return}const ng=clamp(R.gear+d,1,24);if(ng===R.gear)return;R.gear=ng;if(R.on&&!R.paused){R.shifts++;if(R.count)questAdd('shift',1)}beep(d>0?900:600,.03);renderHUD()}
 function steer(d){if(R.mod&&R.mod.mirror)d=-d;if(R.buff.banane>R.clock)d=-d;R.lane=clamp(R.lane+d,-1,1)}
 const hold=(id,fn)=>{$(id).addEventListener('pointerdown',e=>{e.preventDefault();fn()})};
-hold('gUp',()=>shift(1));hold('gDown',()=>shift(-1));hold('stL',()=>steer(-1));hold('stR',()=>steer(1));hold('btnItem',useItem);
+hold('gUp',()=>shift(1));hold('gDown',()=>shift(-1));hold('stL',()=>steer(-1));hold('stR',()=>steer(1));hold('pkUp',()=>shift(1));hold('pkDn',()=>shift(-1));hold('pkL',()=>steer(-1));hold('pkR',()=>steer(1));$('pkGo').addEventListener('click',()=>startPause());$('pkMenu').addEventListener('click',()=>$('fsMenu').click());hold('btnItem',useItem);
 let wake=null;
 async function grabWake(){try{wake=await navigator.wakeLock?.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&R.on)grabWake()});
@@ -2612,11 +2637,14 @@ setInterval(()=>{if(!$('tab-fahrer').hidden)heroScene(heroCtx,480,360,palette(P.
 /* ---------- Profil UI ---------- */
 const SETS=[['setFtp','ftp',80,500],['setKg','kg',35,160],['setHr','hr',120,220],['setDiff','diff',0,100],['setPacer','pacer',1,6]];
 function fillTitle(){}
-function fillSettings(){$('setName').value=P.name;for(const [id,k] of SETS)$(id).value=P.set[k];$('setSound').checked=P.set.sound;$('setFollow').checked=P.set.follow;$('setAuto').checked=P.set.auto;$('setFsAuto').checked=P.set.fsAuto!==false;$('setFps').value=String(P.set.fps||60);fillTitle();renderZwMap()}
+function fillSettings(){$('setName').value=P.name;for(const [id,k] of SETS)$(id).value=P.set[k];$('setSound').checked=P.set.sound;$('setFollow').checked=P.set.follow;$('setAuto').checked=P.set.auto;$('setFsAuto').checked=P.set.fsAuto!==false;$('setFps').value=String(P.set.fps||60);$('setGfx').value=P.set.gfx||'auto';$('gfxTxt').textContent=gfxInfo();fillTitle();renderZwMap()}
 for(const [id,k,a,b] of SETS)$(id).addEventListener('change',()=>{const v=parseFloat($(id).value);if(!isNaN(v)){P.set[k]=clamp(v,a,b);$(id).value=P.set[k];save()}});
 $('setName').addEventListener('change',()=>{P.name=$('setName').value.trim().slice(0,18)||'Fahrer';save()});
 
 $('setFps').addEventListener('change',()=>{P.set.fps=+$('setFps').value;save()});
+$('setGfx').addEventListener('change',()=>{P.set.gfx=$('setGfx').value;save();applyGfx();$('gfxTxt').textContent=gfxInfo();});
+function applyGfx(){const m=(P.set&&P.set.gfx)||'auto';RGL.on=m!=='2d';RGL.force=m==='3d';if(m!=='2d')rglWarm();for(const k in prevCache)delete prevCache[k]}
+function gfxInfo(){const m=P.set.gfx||'auto';if(m==='2d')return'Die Figur wird flach gezeichnet – am sparsamsten.';if(RGL.failed)return'Dieses Gerät kann die 3D-Figur nicht anzeigen, es wird die 2D-Figur benutzt.';if(m==='3d')return'3D-Figur immer, auch in der Fahrt.';return RGL.slow?'3D-Figur in Menüs; in der Fahrt 2D, weil das Gerät die 3D-Figur nicht schnell genug zeichnet.':'3D-Figur überall, solange das Gerät schnell genug ist.'}
 for(const [id,k] of [['setSound','sound'],['setFollow','follow'],['setAuto','auto'],['setFsAuto','fsAuto']])$(id).addEventListener('change',()=>{P.set[k]=$(id).checked;save()});
 function delRide(ix){const h=P.hist[ix];if(!h)return;const st=P.stats;st.rides=Math.max(0,st.rides-1);st.km=Math.max(0,+(st.km-h.km).toFixed(2));st.hm=Math.max(0,st.hm-h.hm);st.time=Math.max(0,st.time-h.t);st.kj=Math.max(0,st.kj-(h.kc||0));P.hist.splice(ix,1);save();renderProfil();renderHeader();toast('Fahrt gelöscht')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-hdel]');if(!b)return;const ix=+b.dataset.hdel,h=P.hist[ix];if(!h)return;
@@ -2684,16 +2712,16 @@ function renderVital(){const T=P.vtg,{k,e,y}=vToday(),last=vKeys().filter(x=>x<=
  const slT=(e&&e.sl)||0,rhT=(e&&e.rhr)||0,cl=vCur('sl',T.sleep);
  const vach=ACH.filter(a=>a.id[0]==='v');
  const VV=[['sl','Schlaf'],['rhr','Ruhepuls'],['hrv','HRV'],['azm','Aktivzonen'],['vo2','Cardio-Fitness'],['rdy','Tagesform']],vv=SUBT.vver||'sl';
- const ch={sl:()=>vChart('Schlaf','sl',T.sleep,hhmm,'Gestrichelt: dein Schlafziel. Richtwert für Erwachsene: mindestens 7 Stunden.'),rhr:()=>vChart('Ruhepuls','rhr',rb?Math.round(rb):T.rhr,v=>v+' bpm','Pink: auf oder unter deinem 30-Tage-Schnitt. Ein erhöhter Ruhepuls kann auf Müdigkeit hindeuten.'),hrv:()=>vChart('HRV','hrv',hb?Math.round(hb):0,v=>v+' ms','Pink: auf oder über deinem Schnitt, das spricht meist für gute Erholung.'),azm:()=>vChart('Aktivzonen-Minuten','azm',0,v=>v+' min','Cyan: Minuten aus Pixelrad-Fahrten. Die WHO empfiehlt 150 bis 300 Minuten moderate Bewegung pro Woche.'),vo2:()=>vChart('Cardio-Fitness (VO₂max)','vo2',0,v=>de(v,1)+' ml/kg/min','Schätzwert der Uhr für deine Ausdauerleistung. Steigt mit regelmäßigem Training.'),rdy:()=>vChart('Tagesform-Index','rdy',70,v=>v+' / 100','Gestrichelt: ab 70 gibt es den Buff „Topform“.')};
+ const ch={sl:()=>vChart('Schlaf','sl',T.sleep,hhmm,'Gestrichelt: dein Schlafziel. Richtwert für Erwachsene: mindestens 7 Stunden.'),rhr:()=>vChart('Ruhepuls','rhr',rb?Math.round(rb):T.rhr,v=>v+' bpm','Pink: auf oder unter deinem 30-Tage-Schnitt. Ein erhöhter Ruhepuls kann auf Müdigkeit hindeuten.'),hrv:()=>vChart('HRV','hrv',hb?Math.round(hb):0,v=>v+' ms','Pink: auf oder über deinem Schnitt, das spricht meist für gute Erholung.'),azm:()=>vChart('Aktivzonen-Minuten','azm',0,v=>v+' min','Cyan: Minuten aus deinen Fahrten. Die WHO empfiehlt 150 bis 300 Minuten moderate Bewegung pro Woche.'),vo2:()=>vChart('Cardio-Fitness (VO₂max)','vo2',0,v=>de(v,1)+' ml/kg/min','Schätzwert der Uhr für deine Ausdauerleistung. Steigt mit regelmäßigem Training.'),rdy:()=>vChart('Tagesform-Index','rdy',70,v=>v+' / 100','Gestrichelt: ab 70 gibt es den Buff „Topform“.')};
  $('tab-vital').innerHTML=`${subtabs('vital',[['ov','Übersicht'],['ziele','Ziele'],['ver','Verlauf'],['imp','Import']])}<div class="subp" data-sub="ov"><div class="vg">
  <div class="card vscore"><div class="vgrade g${vGrade(sc)}">${vGrade(sc)}</div><div><b style="font-family:var(--px);font-size:16px">${sc==null?'Keine Daten':sc+' / 100'}</b><div class="mute small">Vital-Score ${ek?(ek===k?'heute':'vom '+ddm(ek)):''}</div></div>
   <div class="full">${bf.length?bf.map(x=>`<span class="vchip" title="${esc(x.d)}">${esc(x.n)}: ${esc(x.d)}</span>`).join(''):'<span class="mute small">Heute keine Buffs aktiv. Schlafziel, gute HRV, niedriger Ruhepuls oder eine Tagesform ab 70 bringen Bonus-XP für die nächste Fahrt.</span>'}</div>
   <div class="full fday ${f.cls}"><b>${esc(f.head)}</b><div class="small">${esc(f.txt)}</div></div></div>
- <div class="card">${cur?[vbar('Schlaf',cur.sl>0?hhmm(cur.sl):'–',100*(cur.sl||0)/T.sleep,cur.sl>=T.sleep),vbar('Ruhepuls',cur.rhr>0?cur.rhr+' bpm':'–',cur.rhr>0?100*Math.max(0,1-(cur.rhr-(rb||T.rhr))/10):0,cur.rhr>0&&cur.rhr<=(rb||T.rhr)),vbar('HRV',cur.hrv>0?cur.hrv+' ms':'–',cur.hrv>0&&hb?100*cur.hrv/hb:cur.hrv>0?60:0,cur.hrv>0&&hb&&cur.hrv>=hb),vbar('Aktivzonen Woche',`${wa} / ${T.azm} min`,100*wa/T.azm,wa>=T.azm),vbar('Cardio-Fitness',cur.vo2>0?de(cur.vo2,1):'–',cur.vo2>0?clamp((cur.vo2-25)/35*100,5,100):0,cur.vo2>=45),vbar('Tagesform',cur.rdy>0?cur.rdy+' / 100':'–',cur.rdy||0,cur.rdy>=70)].join('')+`<p class="small mute" style="margin:6px 0 0">Ruhepuls und HRV vergleicht Pixelrad mit deinem 30-Tage-Schnitt${rb?` (Ruhepuls ${de(rb)}, HRV ${hb?Math.round(hb):'–'})`:''}. Fahrten zählen automatisch als Aktivzonen-Minuten.</p>`:'<p class="mute">Noch keine Werte. Importiere unter „Import“ einen Export aus Google Health. Fahrten zählen automatisch als Aktivzonen-Minuten.</p>'}</div></div>
+ <div class="card">${cur?[vbar('Schlaf',cur.sl>0?hhmm(cur.sl):'–',100*(cur.sl||0)/T.sleep,cur.sl>=T.sleep),vbar('Ruhepuls',cur.rhr>0?cur.rhr+' bpm':'–',cur.rhr>0?100*Math.max(0,1-(cur.rhr-(rb||T.rhr))/10):0,cur.rhr>0&&cur.rhr<=(rb||T.rhr)),vbar('HRV',cur.hrv>0?cur.hrv+' ms':'–',cur.hrv>0&&hb?100*cur.hrv/hb:cur.hrv>0?60:0,cur.hrv>0&&hb&&cur.hrv>=hb),vbar('Aktivzonen Woche',`${wa} / ${T.azm} min`,100*wa/T.azm,wa>=T.azm),vbar('Cardio-Fitness',cur.vo2>0?de(cur.vo2,1):'–',cur.vo2>0?clamp((cur.vo2-25)/35*100,5,100):0,cur.vo2>=45),vbar('Tagesform',cur.rdy>0?cur.rdy+' / 100':'–',cur.rdy||0,cur.rdy>=70)].join('')+`<p class="small mute" style="margin:6px 0 0">Ruhepuls und HRV vergleicht die App mit deinem 30-Tage-Schnitt${rb?` (Ruhepuls ${de(rb)}, HRV ${hb?Math.round(hb):'–'})`:''}. Fahrten zählen automatisch als Aktivzonen-Minuten.</p>`:'<p class="mute">Noch keine Werte. Importiere unter „Import“ einen Export aus Google Health. Fahrten zählen automatisch als Aktivzonen-Minuten.</p>'}</div></div>
  </div><div class="subp vziele" data-sub="ziele"><div class="vgl">
   <div class="card vgoal ${slT>=T.sleep?'done':''}"><div class="row"><b>Schlaf letzte Nacht</b><span class="rew">+20 XP</span></div><div class="bar"><i style="width:${Math.min(100,slT/T.sleep*100)}%"></i></div><div class="small mute">${slT?hhmm(slT):'–'} / ${hhmm(T.sleep)} · Serie ${cl} ${cl===1?'Nacht':'Nächte'}</div></div>
   <div class="card vgoal ${rhT>0&&rhT<=T.rhr?'done':''}"><div class="row"><b>Ruhepuls im Zielbereich</b><span class="rew">+20 XP</span></div><div class="bar"><i style="width:${rhT>0?clamp(100-(rhT-T.rhr)*10,5,100):0}%"></i></div><div class="small mute">${rhT?rhT+' bpm':'–'} · Ziel höchstens ${T.rhr} bpm</div></div>
-  <div class="card vgoal ${wa>=T.azm?'done':''}"><div class="row"><b>Aktivzonen diese Woche</b><span class="rew">+100 XP</span></div><div class="bar"><i style="width:${Math.min(100,wa/T.azm*100)}%"></i></div><div class="small mute">${wa} / ${T.azm} min · davon ${wr} min aus Pixelrad-Fahrten</div></div>
+  <div class="card vgoal ${wa>=T.azm?'done':''}"><div class="row"><b>Aktivzonen diese Woche</b><span class="rew">+100 XP</span></div><div class="bar"><i style="width:${Math.min(100,wa/T.azm*100)}%"></i></div><div class="small mute">${wa} / ${T.azm} min · davon ${wr} min aus deinen Fahrten</div></div>
   <div class="card vgoal"><div class="row"><b>Vital-XP gesamt</b><span class="rew">${nf(vitalXP())} XP</span></div><div class="small mute">Fließen in dein Level ein. Buffs der nächsten Fahrt: ${bf.length?'+'+vBuffXP()+' % XP':'keine'}.</div></div>
  </div>
  <details class="card"><summary>Zielwerte anpassen</summary><div class="vform">${[['t-sleep','Schlaf (Stunden)',String(T.sleep).replace('.',',')],['t-rhr','Ruhepuls-Ziel (bpm)',T.rhr],['t-azm','Aktivzonen pro Woche',T.azm]].map(([id,l,v])=>`<label>${l}<input id="${id}" inputmode="decimal" value="${esc(v)}"></label>`).join('')}</div><p class="small mute">Eigene Zielwerte, keine medizinische Bewertung. Bei Fragen zu deinen Werten hilft deine Ärztin oder dein Arzt.</p></details>
@@ -2701,7 +2729,7 @@ function renderVital(){const T=P.vtg,{k,e,y}=vToday(),last=vKeys().filter(x=>x<=
  </div><div class="subp vver" data-sub="ver"><div class="hscroll" id="vVerTabs">${VV.map(([m,n])=>`<button data-vv="${m}" class="${m===vv?'on':''}">${n}</button>`).join('')}</div><div class="vcharts">${(ch[vv]||ch.sl)()}</div>
  </div><div class="subp vimp" data-sub="imp"><div class="card"><p class="mute" style="margin:0 0 6px">Die Pixel Watch synchronisiert in die Google Health App. Exportiere dort deine Daten (oder über Google Takeout) und wähle die CSV- oder JSON-Dateien hier aus. Erkannt werden Schlaf, Ruhepuls, HRV, Aktivzonen-Minuten, Cardio-Fitness (VO₂max) und Tagesform, außerdem Backups aus Pixelkraft.</p>
   <div class="vimpb"><label class="btn pri">Dateien wählen<input type="file" id="vfile" multiple accept=".csv,.json,.txt" hidden></label><button class="pri" id="vdir">Ordner wählen</button>${VDIR.name?`<button id="vdirRe">Ordner „${esc(VDIR.name)}“ neu einlesen</button><button id="vdirOff">Verknüpfung lösen</button>`:''}<button id="vexp">Als JSON sichern</button></div>
-  <p class="small mute" id="vdirTxt" style="margin:6px 0 0">${VDIR.name?`Verknüpfter Ordner: <b>${esc(VDIR.name)}</b>${VDIR.auto?' · wird bei jedem Start automatisch gelesen':' · zum Aktualisieren neu einlesen'}${VDIR.last?' · zuletzt '+esc(VDIR.last):''}`:(window.showDirectoryPicker?'Mit „Ordner wählen“ liest Pixelrad den Ordner bei jedem Start automatisch neu ein.':'In diesem Browser liest Pixelrad einen gewählten Ordner einmal ein. Für neue Daten wählst du ihn erneut. Automatisch geht es in Chrome am Computer.')}</p><input type="file" id="vdirIn" webkitdirectory multiple hidden>
+  <p class="small mute" id="vdirTxt" style="margin:6px 0 0">${VDIR.name?`Verknüpfter Ordner: <b>${esc(VDIR.name)}</b>${VDIR.auto?' · wird bei jedem Start automatisch gelesen':' · zum Aktualisieren neu einlesen'}${VDIR.last?' · zuletzt '+esc(VDIR.last):''}`:(window.showDirectoryPicker?'Mit „Ordner wählen“ liest die App den Ordner bei jedem Start automatisch neu ein.':'In diesem Browser liest die App einen gewählten Ordner einmal ein. Für neue Daten wählst du ihn erneut. Automatisch geht es in Chrome am Computer.')}</p><input type="file" id="vdirIn" webkitdirectory multiple hidden>
   <p class="small" id="vimp" style="margin:6px 0 0"></p></div>
  </div>`;vAfterRender()}
 function vAfterRender(){applySub($('tab-vital'))}
@@ -2757,13 +2785,13 @@ $('tab-vital').addEventListener('click',e=>{const id=e.target.id;
  const vb=e.target.closest('[data-vv]');if(vb){SUBT.vver=vb.dataset.vv;renderVital()}});
 const VDIR={handle:null,name:'',auto:false,last:''};
 function vIdb(op,val){return new Promise(res=>{try{const rq=indexedDB.open('pixelrad',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('kv');rq.onerror=()=>res(null);rq.onsuccess=()=>{try{const db=rq.result,tx=db.transaction('kv',op==='get'?'readonly':'readwrite'),st=tx.objectStore('kv');const r=op==='get'?st.get('vdir'):op==='del'?st.delete('vdir'):st.put(val,'vdir');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}})}
-const vWanted=f=>/\.(csv|json|txt)$/i.test(f.name)&&(/sleep|schlaf|resting|ruhe|hrv|rmssd|variab|zone|aktiv|active|vo2|cardio|demographic|readiness|tagesform|pixelkraft|pixelrad|vital/i.test(f.name)||/\.csv$/i.test(f.name));
+const vWanted=f=>/\.(csv|json|txt)$/i.test(f.name)&&(/sleep|schlaf|resting|ruhe|hrv|rmssd|variab|zone|aktiv|active|vo2|cardio|demographic|readiness|tagesform|pixelkraft|pixelrad|indoor|vital/i.test(f.name)||/\.csv$/i.test(f.name));
 async function vCollect(dir,depth=0,out=[]){if(depth>5||out.length>3000)return out;for await(const [n,h] of dir.entries()){if(h.kind==='file'){if(vWanted({name:n}))out.push(h)}else await vCollect(h,depth+1,out)}return out}
 async function vReadDir(ask){const h=VDIR.handle;if(!h)return;try{let pm=await h.queryPermission({mode:'read'});if(pm!=='granted'&&ask)pm=await h.requestPermission({mode:'read'});if(pm!=='granted'){VDIR.auto=false;if(curTabName()==='vital')renderVital();return}
   const hs=await vCollect(h),files=[];for(const fh of hs)files.push(await fh.getFile());VDIR.auto=true;VDIR.last=new Date().toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});const n=files.length?await vImport(files):0;if(!ask&&n)toast(`Vitalwerte aus „${VDIR.name}“ aktualisiert`);if(curTabName()==='vital')renderVital()}catch(e){if(ask)toast('Ordner konnte nicht gelesen werden')}}
 async function vPickDir(){if(window.showDirectoryPicker){try{const h=await window.showDirectoryPicker({mode:'read'});VDIR.handle=h;VDIR.name=h.name;await vIdb('put',h);await vReadDir(true)}catch(e){if(e&&e.name!=='AbortError')$('vdirIn').click()}}else $('vdirIn').click()}
 (async()=>{const h=await vIdb('get');if(h&&h.queryPermission){VDIR.handle=h;VDIR.name=h.name;setTimeout(()=>vReadDir(false),1500)}})();
-async function vExport(){const data=JSON.stringify({app:'pixelrad',vital:P.vital,ziele:P.vtg},null,1),filename='pixelrad-vital-'+dayKey()+'.json';
+async function vExport(){const data=JSON.stringify({app:'pixelrad',vital:P.vital,ziele:P.vtg},null,1),filename='indoor-cycling-vital-'+dayKey()+'.json';
  try{const use=window.claude&&window.claude.use;if(use){const dl=await use('downloads');if(dl){await dl.save({filename,data});toast('Vitalwerte gesichert');return}}}catch(e){toast('Sichern abgebrochen');return}
  const blob=new Blob([data],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 $('tab-vital').addEventListener('change',e=>{const id=e.target.id;
@@ -2879,13 +2907,13 @@ function trainState(){const today=dayKey(),W=[0,1,2,3].map(()=>({})),pk={b5:0,f:
   const miss=Math.max(0,Math.ceil(a.tgt-per));const hint=!tot?'Noch nicht trainiert.':v<0.97?`${miss} ${a.u} mehr pro Woche ${a.w} (Ziel ${a.tgt}).`:k<1?'Jede Woche ein bisschen – Regelmäßigkeit zählt.':'Sehr gut, genau so weitermachen.';
   res[a.id]={a,per,v,k,pp,sc,r:rankOf(sc),hint}}
  const sc=Math.round(sum/AREAS.length),weak=AREAS.map(a=>res[a.id]).sort((x,y)=>x.sc-y.sc)[0];return{res,sc,r:rankOf(sc),weak,rides:(P.hist||[]).filter(h=>h.d&&(kDate(today)-kDate(h.d))/864e5<=27).length}}
-function drawRadar(cv,T,o={}){const s2=sizeCv(cv);if(!s2)return;const {g,w,h}=s2;g.clearRect(0,0,w,h);const n=AREAS.length,cx=w/2,cy=h/2+(o.dy||2),R0=Math.max(20,Math.min((w*0.5-(o.padX||40))/0.87,h*0.5-(o.padY||20)));
+function drawRadar(cv,T,o={}){const s2=sizeCv(cv);if(!s2)return;const {g,w,h}=s2;g.clearRect(0,0,w,h);g.font=`${o.fs||15}px "Inter","Roboto",system-ui,sans-serif`;const n=AREAS.length,cx=w/2,cy=h/2+(o.dy||2),lw=Math.max(...AREAS.map((a,i)=>Math.abs(Math.cos(-Math.PI/2+i*TAU/n))>0.3?g.measureText(a.n).width:0)),R0=Math.max(20,Math.min((w*0.5-lw*0.45-6)/0.87,h*0.5-(o.padY||20)-(o.fs||15)*0.7));
  const pt=(i,r)=>{const a=-Math.PI/2+i*TAU/n;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
  for(const th of [100,72,35]){g.beginPath();for(let i=0;i<n;i++){const p2=pt(i,R0*th/100);i?g.lineTo(p2[0],p2[1]):g.moveTo(p2[0],p2[1])}g.closePath();g.strokeStyle=th===100?'rgba(19,182,211,.55)':'rgba(39,43,53,.12)';g.lineWidth=th===100?1.5:1;g.stroke()}
  for(let i=0;i<n;i++){const p2=pt(i,R0);g.beginPath();g.moveTo(cx,cy);g.lineTo(p2[0],p2[1]);g.strokeStyle='rgba(39,43,53,.1)';g.stroke()}
  const col=RANKS[T.r][2];g.beginPath();AREAS.forEach((a,i)=>{const p2=pt(i,R0*Math.max(0.06,T.res[a.id].sc/100));i?g.lineTo(p2[0],p2[1]):g.moveTo(p2[0],p2[1])});g.closePath();g.fillStyle=col+'55';g.fill();g.strokeStyle=col;g.lineWidth=2;g.stroke();
  g.textAlign='center';g.textBaseline='middle';g.font=`${o.fs||15}px "Inter","Roboto",system-ui,sans-serif`;
- AREAS.forEach((a,i)=>{const x=T.res[a.id],p2=pt(i,R0*Math.max(0.06,x.sc/100)),q=pt(i,R0+(o.lab||14));g.fillStyle=RANKS[x.r][2];g.beginPath();g.arc(p2[0],p2[1],3.2,0,TAU);g.fill();g.fillStyle=x.r?RANKS[x.r][2]:'#5b6474';g.fillText(a.n,q[0],q[1])})}
+ AREAS.forEach((a,i)=>{const x=T.res[a.id],p2=pt(i,R0*Math.max(0.06,x.sc/100)),an=-Math.PI/2+i*TAU/n,ca=Math.cos(an),side=Math.abs(ca)>0.3,q=pt(i,R0+(side?6:(o.fs||15)*0.75));g.fillStyle=RANKS[x.r][2];g.beginPath();g.arc(p2[0],p2[1],3.2,0,TAU);g.fill();g.fillStyle=x.r?RANKS[x.r][2]:'#5b6474';let tx=q[0],ty=q[1];if(side){const tw=g.measureText(a.n).width;tx=ca>0?Math.min(tx,w-tw-2):Math.max(tx,tw+2);ty+=Math.sin(an)<0?-(o.fs||15)*0.45:(o.fs||15)*0.45}g.textAlign=side?(ca>0?'left':'right'):'center';g.fillText(a.n,tx,ty)})}
 function renderTrainCard(){const T=trainState(),el=$('hTrain');if(!el)return;const wk=T.weak,rk=RANKS[T.r];
  el.innerHTML=`<canvas class="trad" aria-label="Trainingsbereiche"></canvas><div class="tinfo"><h3>TRAININGSSTAND</h3><div class="tbig" style="color:${rk[2]}">${rk[0]} <span class="small mute">${T.sc}/100</span></div><div class="small ttip">${T.rides?`Am wenigsten geübt: <b style="color:${RANKS[wk.r][2]}">${esc(wk.a.n)}</b>`:'Noch keine gewerteten Fahrten in den letzten 4 Wochen.'}</div><button class="pri" data-recmode="${wk.a.mode}">${esc(wk.a.n)} trainieren ▶</button></div>`;
  requestAnimationFrame(()=>drawRadar(el.querySelector('canvas'),T,{fs:14,padX:42,padY:16,lab:11}))}
@@ -2924,7 +2952,7 @@ function closeTitle(){if(!titleOpen()||TD.closing)return;TD.closing=true;if(P.se
 $('title').addEventListener('click',closeTitle);
 addEventListener('keydown',e=>{if(titleOpen()&&!e.repeat){e.preventDefault();e.stopImmediatePropagation();closeTitle()}},true);
 function drawTitle(dt,ts){TD.d+=dt*10;const r=ROUTES.find(x=>x.id==='tal')||ROUTES[0];drawScene($('tcv').getContext('2d'),r,TD.d,ts,{pal:palette(P.eq),crank:ts*9.4,wa:TD.d/0.34,v:10,lx:0,camx:innerWidth<innerHeight?-1.3:-4.2,lean:0})}
-function boot(d){rglWarm();if(d&&d.p&&(d.p.savedAt||0)>(P.savedAt||0))P=migrate(d.p);ensureQuests();const h=location.hash.slice(1);if(!h||h==='menu')openTitle();renderAll();requestAnimationFrame(frame)}
+function boot(d){if(d&&d.p&&(d.p.savedAt||0)>(P.savedAt||0))P=migrate(d.p);applyGfx();ensureQuests();const h=location.hash.slice(1);if(!h||h==='menu')openTitle();renderAll();requestAnimationFrame(frame)}
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({p:P}));
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
@@ -3208,6 +3236,59 @@ kbd{background:#eef1f5;border-radius:6px;border-bottom:2px solid #c9cfd8;font-fa
 .tstart{font-family:var(--sans)!important;font-weight:800!important;letter-spacing:.08em;background:var(--dark)!important;color:#fff!important;border:0!important;border-radius:999px!important;box-shadow:0 10px 26px rgba(39,43,53,.3)!important;animation:pulse 2s ease-in-out infinite!important;padding:14px 30px!important;font-size:clamp(13px,2vw,17px)!important}
 @keyframes pulse{50%{transform:scale(1.04)}}
 .tsub{font-family:var(--sans)!important;font-weight:700!important;letter-spacing:.3em!important;color:#6b7280!important;text-shadow:none!important;text-transform:uppercase}
+
+/* Hochkant: Cockpit unter der Fahransicht */
+.pcock{display:none}
+@media (orientation:portrait){
+ .pcock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#1d212b;border-radius:16px;padding:8px;color:#f4f6fa}
+ .pk{display:grid;align-content:center;gap:0;background:#272c38;border-radius:12px;padding:8px 10px;min-height:68px;position:relative;overflow:hidden}
+ .pk span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#a7b0bf;font-weight:650}
+ .pk b{font-size:28px;line-height:1.05;font-weight:800;font-variant-numeric:tabular-nums}
+ .pk small{font-size:12px;color:#a7b0bf}.pk small i{font-style:normal}
+ .pkw{grid-column:span 2}.pkw b{font-size:40px}
+ .pk em{position:absolute;left:0;right:0;bottom:0;height:5px;background:transparent}
+ .pkctl{grid-column:1/-1;display:grid;grid-template-columns:52px minmax(0,1fr) 52px 52px 52px 60px 52px;gap:6px;align-items:center}
+ .pkctl button{min-height:50px;padding:0;background:#323846;border:0;border-radius:12px;color:#f4f6fa;font-size:24px;font-weight:700}
+ .pkctl button.pri{background:#13b6d3;color:#fff}
+ .pkctl span{text-align:center;font-weight:800;font-size:16px;color:#ffd24a;white-space:nowrap}
+ .pkctl span::before{content:"Gang";display:block;font-size:10px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:#a7b0bf}
+ #pkMenu{display:none}
+ .stage .otop .hl,.stage .otop .hr,.stage .obot .row{display:none}
+ .stage .ctlbtn:not(#btnItem){display:none}
+ .stage.fsmode{top:0!important;transform:none!important;box-shadow:none!important;border-radius:0}
+ .stage.fsmode~.pcock{position:fixed;left:0;right:0;top:56.25vw;bottom:0;z-index:300;border-radius:0;padding:12px;gap:10px;grid-auto-rows:minmax(0,1fr);align-content:stretch;background:#161a22}
+ .stage.fsmode~.pcock .pk b{font-size:clamp(28px,9vw,46px)}.stage.fsmode~.pcock .pkw b{font-size:clamp(40px,14vw,72px)}
+ .stage.fsmode~.pcock .pkctl{grid-auto-rows:minmax(56px,1fr)}
+ .stage.fsmode~.pcock #pkMenu{display:block}
+}
+
+/* Quests: Heute und Woche nebeneinander */
+.qcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-content:start;overflow:auto;min-height:0}
+.qcols[hidden]{display:none}
+.qcols .qcol h3{margin:2px 0 2px;color:var(--mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+@media (orientation:portrait){.qcols{grid-template-columns:minmax(0,1fr)}}
+
+/* Bilanz der Strecke (nur hochkant genug Platz) */
+.wrec{display:none}
+@media (orientation:portrait){
+ .wrec{display:grid;gap:8px;border-top:1px solid #e1e5eb;padding-top:10px}
+ .wrh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}.wrh b{font-size:14px}
+ .wrg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .wrm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;text-align:left;padding:6px 8px;min-height:48px;background:#f6f8fb;border:1px solid #e1e5eb;border-radius:10px}
+ .wrm.on{border-color:var(--acc);box-shadow:0 0 0 2px rgba(19,182,211,.18)}
+ .wri{width:24px;text-align:center;color:var(--gold);font-size:18px}
+ .wrm span{display:grid;line-height:1.2}.wrm b{font-size:13px}.wrm small{font-size:11px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* Logo „Indoor Cycling“ */
+.tlogo{flex-wrap:wrap;column-gap:.24em!important;font-size:clamp(38px,8.4vw,104px)!important}
+@media (orientation:portrait){.tscreen .tlogo{flex-direction:column;align-items:center;line-height:.95}}
+
+/* Zonen in der Zusammenfassung */
+.zb div{grid-template-columns:minmax(6.5em,9em) minmax(0,1fr) 3.2em!important;background:linear-gradient(#eef1f5,#eef1f5) no-repeat center/100% 12px;background-origin:content-box}
+.zb div>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff;padding-right:4px}
+.zb div>span:last-child{text-align:right;font-variant-numeric:tabular-nums;background:#fff}
+.zb i{min-width:2px}
 </style>
 
 </body>
